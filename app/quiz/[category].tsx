@@ -1,8 +1,8 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Text, View, Pressable, ScrollView } from 'react-native'
 import { generateQuizSession } from '@/lib/quiz'
-import { QuizQuestion, addQuizSession } from '@/states/quiz'
+import { addQuizSession } from '@/states/quiz'
 import { settings$ } from '@/states/settings'
 import * as Haptics from 'expo-haptics'
 import MaterialIcons from '@expo/vector-icons/MaterialIcons'
@@ -17,21 +17,19 @@ const categoryLabels: Record<string, string> = {
 }
 
 export default function QuizSessionPage() {
-  const params = useLocalSearchParams()
-  const category = params.category as string
+  const { category } = useLocalSearchParams<{ category: string }>()
+  return <QuizSession key={category} category={category} />
+}
+
+function QuizSession({ category }: { category: string }) {
   const label = category ? categoryLabels[category] || category : 'Quiz'
   const router = useRouter()
-  const [questions, setQuestions] = useState<QuizQuestion[]>([])
+  const [questions] = useState(() =>
+    category ? generateQuizSession(category, settings$.quizCategories.get()) : [],
+  )
   const [currentIndex, setCurrentIndex] = useState(0)
   const [answers, setAnswers] = useState<string[]>([])
   const [isFinished, setIsFinished] = useState(false)
-
-  useEffect(() => {
-    if (category) {
-      const { quizCategories } = settings$.get()
-      setQuestions(generateQuizSession(category, quizCategories))
-    }
-  }, [category])
 
   const copyToClipboard = async (text: string) => {
     await Clipboard.setStringAsync(text)
@@ -66,13 +64,10 @@ export default function QuizSessionPage() {
       setCurrentIndex(currentIndex + 1)
     } else {
       setIsFinished(true)
-      const session = {
-        id: Math.random().toString(36).substring(7),
-        category: category!,
+      addQuizSession({
+        category,
         questions: questions.map((q, i) => ({ ...q, userAnswer: newAnswers[i] })),
-        createdAt: Date.now(),
-      }
-      addQuizSession(session)
+      })
     }
   }
 

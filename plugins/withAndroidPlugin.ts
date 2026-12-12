@@ -1,5 +1,4 @@
-import { ConfigPlugin } from '@expo/config-plugins'
-import { withAppBuildGradle } from '@expo/config-plugins/build/plugins/android-plugins.js'
+import { type ConfigPlugin, withAppBuildGradle } from 'expo/config-plugins'
 
 const googlePlayBuild = !!process.env.GOOGLE_PLAY_BUILD
 

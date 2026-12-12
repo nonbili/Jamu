@@ -11,7 +11,6 @@ module.exports = ({ config }: { config: ExpoConfig }) => {
     icon: './assets/images/icon.png',
     scheme: 'jamu',
     userInterfaceStyle: 'automatic',
-    newArchEnabled: true,
     ios: {
       supportsTablet: true,
       bundleIdentifier: 'jp.nonbili.jamu',

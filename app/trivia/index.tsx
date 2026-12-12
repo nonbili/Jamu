@@ -46,7 +46,7 @@ export default function TriviaScreen() {
                 <Text className="text-blue-600 dark:text-blue-400">再読み込み</Text>
               </Pressable>
             </View>
-          ) : null
+          ) : undefined
         }
         renderItem={({ item }) => (
           <Link className="mt-1" href={`/trivia/${item.slug}`}>

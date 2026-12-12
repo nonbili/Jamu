@@ -31,7 +31,12 @@ syncObservable(quiz$, {
   },
 })
 
-export function addQuizSession(session: QuizSession) {
+export function addQuizSession(result: Pick<QuizSession, 'category' | 'questions'>) {
+  const session: QuizSession = {
+    ...result,
+    id: Math.random().toString(36).substring(7),
+    createdAt: Date.now(),
+  }
   quiz$.history.set((history) => {
     const newHistory = [session, ...(history || [])]
     return newHistory.slice(0, 20)
